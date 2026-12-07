@@ -9,8 +9,6 @@ public sealed class McpAuthDiscoveryTests(HealthApiTestFactory factory) : McpRes
 {
     protected override string Issuer => factory.Authority!;
 
-    protected override HttpMethod McpProbeMethod => HttpMethod.Post;
-
     protected override IReadOnlyList<string> TunnelledPaths =>
         ["/.well-known/oauth-protected-resource", "/.well-known/oauth-protected-resource/mcp"];
 

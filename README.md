@@ -27,7 +27,7 @@ authenticates humans with OIDC and devices with per-device API keys.
 
 | Concern | Choice |
 |---|---|
-| Runtime | .NET 10, ASP.NET Core Minimal APIs |
+| Runtime | .NET 11, ASP.NET Core Minimal APIs |
 | Document store | Marten 9.6 on PostgreSQL (schema `health`) |
 | Time-series | Raw Npgsql, native range-partitioned tables (schema `telemetry`) |
 | Auth | JWT bearer (OIDC) for users · per-device API key for ingest |
@@ -37,7 +37,7 @@ authenticates humans with OIDC and devices with per-device API keys.
 
 ## Run locally
 
-**Prerequisites:** the .NET 10 SDK and a PostgreSQL instance. Docker is required for the test suite
+**Prerequisites:** the .NET 11 SDK and a PostgreSQL instance. Docker is required for the test suite
 (Testcontainers spins up a throwaway Postgres).
 
 ```bash
