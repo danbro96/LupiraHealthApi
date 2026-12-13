@@ -23,7 +23,7 @@ namespace LupiraHealthApi.Mcp;
 [McpServerToolType]
 public sealed class HealthTools(CurrentUser user, HealthRecordService records, DeviceService devices, RingQueryService ring)
 {
-    [McpServerTool(Name = "whoami")]
+    [McpServerTool(Name = "whoami", UseStructuredContent = true)]
     [Description("Resolve who the caller is in this service, returning their local id, email and display name. " +
         "The id is the key every other tool here scopes to, so call this first when you need to reason about " +
         "ownership or correlate with another Lupira service. Identity is taken from the bearer principal and " +
@@ -34,7 +34,7 @@ public sealed class HealthTools(CurrentUser user, HealthRecordService records, D
         return new MeDto { Id = me.Id, Email = me.Email, DisplayName = me.DisplayName };
     }
 
-    [McpServerTool(Name = "list_health_records")]
+    [McpServerTool(Name = "list_health_records", UseStructuredContent = true)]
     [Description("List the health records the caller owns. A record is the container that devices feed and that " +
         "vitals and summaries hang off, so this is the starting point for finding the record id other tools take. " +
         "Returns every record with no filter. It does not return the devices or the readings themselves — use " +
@@ -45,7 +45,7 @@ public sealed class HealthTools(CurrentUser user, HealthRecordService records, D
         return (await records.ListAsync(me.Id, ct)).Require();
     }
 
-    [McpServerTool(Name = "list_devices")]
+    [McpServerTool(Name = "list_devices", UseStructuredContent = true)]
     [Description("List the devices — rings, watches, scales and the like — that feed the caller's health records. " +
         "Pass a record id to see just that record's devices; omit it and the results are aggregated across every " +
         "record the caller owns, which is usually what you want when answering 'what is tracking me'. Use the " +
@@ -64,7 +64,7 @@ public sealed class HealthTools(CurrentUser user, HealthRecordService records, D
         return all;
     }
 
-    [McpServerTool(Name = "read_vitals")]
+    [McpServerTool(Name = "read_vitals", UseStructuredContent = true)]
     [Description("Read one ring vital over a time range, downsampled into fixed-width buckets that each carry " +
         "avg, min, max and a sample count. Choosing the metric is required; the range defaults to the last 24 " +
         "hours and buckets to 60 seconds, so widen the bucket when asking about days or weeks or the result set " +
@@ -87,7 +87,7 @@ public sealed class HealthTools(CurrentUser user, HealthRecordService records, D
         return (await ring.DownsampleAsync(me.Id, deviceId, metric, f, t, bucket, ct)).Require();
     }
 
-    [McpServerTool(Name = "read_summaries")]
+    [McpServerTool(Name = "read_summaries", UseStructuredContent = true)]
     [Description("Read the summaries the devices computed themselves — sleep sessions, daily totals and similar — " +
         "over a time range, defaulting to the last 30 days. These are the device's own conclusions rather than " +
         "anything derived here, and each carries its raw JSON payload, so read that for fields this API does not " +
